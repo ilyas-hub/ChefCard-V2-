@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChefCards - Professional Recipe Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-minimal light-mode">
+    <!-- Modern Header with Dark Mode Toggle -->
+    <header class="modern-header">
+        <div class="header-left">
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle recipe list">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+            <div class="brand">
+                <span class="brand-icon">👨‍🍳</span>
+                <h1 class="brand-title">ChefCards</h1>
+            </div>
+        </div>
+        
+        <div class="header-center">
+            <div class="search-container">
+                <input type="text" id="globalSearch" placeholder="Search recipes..." class="global-search">
+                <span class="search-icon">🔍</span>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <div class="theme-controls">
+                <select id="themeSelect" class="theme-selector">
+                    <option value="minimal">Minimal</option>
+                    <option value="classic">Classic Cookbook</option>
+                    <option value="modern-dark">Modern Dark</option>
+                    <option value="playful">Playful Colorful</option>
+                    <option value="elegant">Elegant</option>
+                </select>
+                
+                <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode">
+                    <span class="dark-mode-icon">🌙</span>
+                    <span class="light-mode-icon">☀️</span>
+                </button>
+            </div>
+            
+            <div class="header-byline">
+                <span>by Mohd Ilyas Shaikh</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Application Layout -->
+    <main class="main-layout">
+        <!-- Left Sidebar: Recipe List -->
+        <aside class="recipe-sidebar" id="recipeSidebar">
+            <div class="sidebar-header">
+                <h2>Your Recipes</h2>
+                <button class="btn btn-primary btn-icon" id="newRecipeBtn" title="Create New Recipe">
+                    ➕
+                </button>
+            </div>
+            
+            <!-- Category Filter -->
+            <div class="category-filter">
+                <select id="categoryFilter" class="filter-select">
+                    <option value="">All Categories</option>
+                    <option value="appetizer">🥗 Appetizer</option>
+                    <option value="main">🍽️ Main Course</option>
+                    <option value="dessert">🍰 Dessert</option>
+                    <option value="side">🥘 Side Dish</option>
+                    <option value="soup">🍲 Soup</option>
+                    <option value="salad">🥙 Salad</option>
+                    <option value="beverage">🥤 Beverage</option>
+                    <option value="breakfast">🥞 Breakfast</option>
+                </select>
+            </div>
+            
+            <!-- Recipe List -->
+            <div class="recipe-list-container">
+                <div id="recipeList" class="recipe-list" role="list">
+                    <!-- Recipe items will be dynamically populated -->
+                </div>
+            </div>
+            
+            <!-- Import Controls -->
+            <div class="import-section">
+                <label for="importFile" class="btn btn-outline btn-full">
+                    📤 Import Recipes
+                </label>
+                <input type="file" id="importFile" accept=".json" hidden>
+            </div>
+        </aside>
+
+        <!-- Center Panel: Recipe Form -->
+        <section class="form-panel">
+            <div class="form-container">
+                <!-- Basic Info Section -->
+                <div class="form-section" id="basicInfoSection">
+                    <div class="section-header" data-section="basicInfo">
+                        <div class="section-title">
+                            <span class="section-icon">ℹ️</span>
+                            <h3>Basic Information</h3>
+                        </div>
+                        <button class="section-toggle" type="button">−</button>
+                    </div>
+                    <div class="section-content expanded">
+                        <div class="form-group">
+                            <label for="recipeTitle">Recipe Title *</label>
+                            <input type="text" id="recipeTitle" name="title" placeholder="Enter an amazing recipe name..." required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prepTime">🕒 Prep Time (min)</label>
+                                <input type="number" id="prepTime" name="prepTime" placeholder="15" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="cookTime">🔥 Cook Time (min)</label>
+                                <input type="number" id="cookTime" name="cookTime" placeholder="30" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="servings">🍴 Servings</label>
+                                <input type="number" id="servings" name="servings" placeholder="4" min="1">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="category">Category</label>
+                                <select id="category" name="category">
+                                    <option value="">Select category...</option>
+                                    <option value="appetizer">🥗 Appetizer</option>
+                                    <option value="main">🍽️ Main Course</option>
+                                    <option value="dessert">🍰 Dessert</option>
+                                    <option value="side">🥘 Side Dish</option>
+                                    <option value="soup">🍲 Soup</option>
+                                    <option value="salad">🥙 Salad</option>
+                                    <option value="beverage">🥤 Beverage</option>
+                                    <option value="breakfast">🥞 Breakfast</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="tags">Tags</label>
+                                <input type="text" id="tags" name="tags" placeholder="quick, healthy, vegetarian...">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="recipeImage">Recipe Image</label>
+                            <div class="image-upload-container">
+                                <input type="file" id="recipeImage" name="image" accept="image/*">
+                                <small class="form-hint">Upload an image for your recipe card (max 5MB)</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ingredients Section -->
+                <div class="form-section" id="ingredientsSection">
+                    <div class="section-header" data-section="ingredients">
+                        <div class="section-title">
+                            <span class="section-icon">🥘</span>
+                            <h3>Ingredients</h3>
+                        </div>
+                        <button class="section-toggle" type="button">−</button>
+                    </div>
+                    <div class="section-content expanded">
+                        <div class="list-input-container">
+                            <div class="list-input">
+                                <input type="text" id="ingredientInput" placeholder="Add an ingredient..." maxlength="200">
+                                <button type="button" class="btn btn-primary btn-icon" id="addIngredientBtn">➕</button>
+                            </div>
+                        </div>
+                        <div class="sortable-list" id="ingredientsList" data-list-type="ingredients">
+                            <!-- Draggable ingredient items will be added here -->
+                        </div>
+                        <div class="list-helper-text">
+                            💡 Tip: Drag and drop to reorder ingredients
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Instructions Section -->
+                <div class="form-section" id="instructionsSection">
+                    <div class="section-header" data-section="instructions">
+                        <div class="section-title">
+                            <span class="section-icon">📖</span>
+                            <h3>Instructions</h3>
+                        </div>
+                        <button class="section-toggle" type="button">−</button>
+                    </div>
+                    <div class="section-content expanded">
+                        <div class="list-input-container">
+                            <div class="list-input">
+                                <textarea id="instructionInput" placeholder="Add a cooking step..." rows="2" maxlength="500"></textarea>
+                                <button type="button" class="btn btn-primary btn-icon" id="addInstructionBtn">➕</button>
+                            </div>
+                        </div>
+                        <div class="sortable-list" id="instructionsList" data-list-type="instructions">
+                            <!-- Draggable instruction items will be added here -->
+                        </div>
+                        <div class="list-helper-text">
+                            💡 Tip: Drag and drop to reorder steps
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Panel: Recipe Card Preview -->
+        <section class="preview-panel">
+            <div class="preview-header">
+                <h2>Live Preview</h2>
+                <div class="preview-theme-indicator">
+                    <span id="currentThemeLabel">Minimal Theme</span>
+                </div>
+            </div>
+            
+            <div class="recipe-card-container">
+                <article id="recipeCard" class="recipe-card">
+                    <!-- Placeholder content when no recipe is loaded -->
+                    <div class="placeholder-content" id="placeholderContent">
+                        <div class="placeholder-icon">🍽️</div>
+                        <h3>Welcome to ChefCards!</h3>
+                        <p>Create your first recipe to see a beautiful card preview here.</p>
+                        <p>Your recipe cards will display all the details in a print-ready format.</p>
+                        <div class="placeholder-features">
+                            <span>✨ Beautiful themes</span>
+                            <span>📱 Mobile responsive</span>
+                            <span>🖨️ Print ready</span>
+                        </div>
+                    </div>
+
+                    <!-- Actual recipe content (hidden initially) -->
+                    <div class="recipe-content" id="recipeContent" style="display: none;">
+                        <!-- Recipe Image -->
+                        <div class="recipe-image-container" id="recipeImageContainer" style="display: none;">
+                            <img id="recipeImagePreview" src="" alt="Recipe image" class="recipe-image">
+                        </div>
+
+                        <!-- Recipe Header -->
+                        <header class="recipe-header">
+                            <h1 class="recipe-title" id="recipeTitlePreview">Recipe Title</h1>
+                            <div class="recipe-meta">
+                                <div class="meta-item" id="prepTimePreview">
+                                    <span class="icon">⏱️</span>
+                                    <span class="label">Prep:</span>
+                                    <span class="value">0 min</span>
+                                </div>
+                                <div class="meta-item" id="cookTimePreview">
+                                    <span class="icon">🔥</span>
+                                    <span class="label">Cook:</span>
+                                    <span class="value">0 min</span>
+                                </div>
+                                <div class="meta-item" id="servingsPreview">
+                                    <span class="icon">👥</span>
+                                    <span class="label">Serves:</span>
+                                    <span class="value">0</span>
+                                </div>
+                            </div>
+                            <div class="recipe-category-tags">
+                                <span class="category" id="categoryPreview" style="display: none;"></span>
+                                <div class="tags" id="tagsPreview"></div>
+                            </div>
+                        </header>
+
+                        <!-- Recipe Body -->
+                        <div class="recipe-body">
+                            <!-- Ingredients Section -->
+                            <section class="ingredients-section">
+                                <h2 class="section-title">
+                                    <span class="icon">🥘</span>
+                                    Ingredients
+                                </h2>
+                                <ul class="ingredients-list" id="ingredientsPreview">
+                                    <li>No ingredients added yet</li>
+                                </ul>
+                            </section>
+
+                            <!-- Instructions Section -->
+                            <section class="instructions-section">
+                                <h2 class="section-title">
+                                    <span class="icon">📋</span>
+                                    Instructions
+                                </h2>
+                                <ol class="instructions-list" id="instructionsPreview">
+                                    <li>No instructions added yet</li>
+                                </ol>
+                            </section>
+                        </div>
+
+                        <!-- Recipe Footer -->
+                        <footer class="recipe-footer">
+                            <p class="recipe-attribution">Created with ChefCards — by Mohd Ilyas Shaikh</p>
+                        </footer>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Action Bar -->
+    <div class="floating-action-bar" id="floatingActions">
+        <button class="fab-btn" id="saveRecipeBtn" title="Save Recipe">
+            💾
+        </button>
+        <button class="fab-btn" id="exportPdfBtn" title="Export PDF">
+            📄
+        </button>
+        <button class="fab-btn" id="exportJsonBtn" title="Export JSON">
+            📥
+        </button>
+        <button class="fab-btn" id="printAllBtn" title="Print All Recipes">
+            🖨️
+        </button>
+        <button class="fab-btn" id="exportAllBtn" title="Export All JSON">
+            📦
+        </button>
+        <button class="fab-btn fab-delete" id="deleteRecipeBtn" title="Delete Recipe" disabled>
+            🗑️
+        </button>
+    </div>
+
+    <!-- Mobile Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- Hidden Elements for Functionality -->
+    <div id="printContainer" style="display: none;"></div>
+    
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
